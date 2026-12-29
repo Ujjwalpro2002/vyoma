@@ -43,6 +43,7 @@ export const PRICE = {
 }
 
 export const IMAGES = {
+  logo: '', // rectangular logo, e.g. '/images/logo.png' (shown in the header frame)
   heroPortrait: '', // e.g. '/images/vyoma-hero.jpg'
   practitioner: '', // e.g. '/images/astrologer.jpg'
   workspace: '', // e.g. '/images/workspace.jpg'

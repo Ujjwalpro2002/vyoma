@@ -1,33 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { BRAND } from '../config'
 import { useLanguage } from '../i18n/LanguageContext'
+import { useTheme } from '../theme/ThemeContext'
 import BrandMark from './BrandMark'
-
-const DARK_HERO_ROUTES = ['/', '/kundli', '/services']
 
 export default function Nav() {
   const { t, lang, setLang } = useLanguage()
+  const { theme, toggleTheme } = useTheme()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [onDark, setOnDark] = useState(DARK_HERO_ROUTES.includes(location.pathname))
 
   useEffect(() => {
     setMenuOpen(false)
-    const isDarkRoute = DARK_HERO_ROUTES.includes(location.pathname)
-    const update = () => {
-      const threshold = location.pathname === '/' ? window.innerHeight - 160 : 260
-      setOnDark(isDarkRoute && window.scrollY < threshold)
-    }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
   }, [location.pathname])
 
   const links = [
@@ -40,10 +27,10 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`site-header ${onDark ? 'on-dark' : ''}`}>
+      <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="brand" aria-label={BRAND.name}>
-            <BrandMark />
+            <BrandMark title="Vyoma — logo placeholder" />
             <span className="brand-word">
               <span className="brand-name">{BRAND.name}</span>
               <span className="brand-sub">{BRAND.devanagari} · JYOTISH</span>
@@ -63,6 +50,16 @@ export default function Nav() {
           </nav>
 
           <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+              title={theme === 'light' ? (lang === 'hi' ? 'डार्क थीम' : 'Dark theme') : (lang === 'hi' ? 'लाइट थीम' : 'Light theme')}
+            >
+              {theme === 'light' ? <Moon size={15} strokeWidth={1.8} /> : <Sun size={15} strokeWidth={1.8} />}
+            </button>
+
             <div className="lang-toggle" role="group" aria-label="Language">
               <button
                 type="button"
@@ -93,7 +90,7 @@ export default function Nav() {
               aria-label={t.nav.menu}
               aria-expanded={menuOpen}
             >
-              {menuOpen ? <X size={18} strokeWidth={1.4} /> : <Menu size={18} strokeWidth={1.4} />}
+              {menuOpen ? <X size={18} strokeWidth={1.8} /> : <Menu size={18} strokeWidth={1.8} />}
             </button>
           </div>
         </div>
@@ -113,7 +110,7 @@ export default function Nav() {
                 {item.label}
               </Link>
             ))}
-            <Link to="/kundli" className="btn btn-light" onClick={() => setMenuOpen(false)}>
+            <Link to="/kundli" className="btn btn-oxide" onClick={() => setMenuOpen(false)}>
               <span>{t.nav.castFree}</span>
             </Link>
           </motion.div>

@@ -185,17 +185,17 @@ export default function Panchang() {
                       {tr(city.en, city.hi)} · {date}
                     </span>
                     <h2 className="display">{formatDateDisplay(date, lang)}</h2>
-                    <span className="mono-sm" style={{ color: 'rgba(241,237,228,0.55)' }}>
+                    <span className="mono-sm" style={{ color: 'var(--inverse-muted)' }}>
                       {weekday} · {lunarMonth}
                     </span>
                   </div>
                   <div className="banner-facts">
                     <div className="banner-fact">
-                      <span className="mono-sm" style={{ color: 'rgba(241,237,228,0.5)' }}>{t.panchang.ritu}</span>
+                      <span className="mono-sm" style={{ color: 'var(--inverse-muted)' }}>{t.panchang.ritu}</span>
                       <strong>{ritu}</strong>
                     </div>
                     <div className="banner-fact">
-                      <span className="mono-sm" style={{ color: 'rgba(241,237,228,0.5)' }}>{t.panchang.ayana}</span>
+                      <span className="mono-sm" style={{ color: 'var(--inverse-muted)' }}>{t.panchang.ayana}</span>
                       <strong>{ayana}</strong>
                     </div>
                   </div>

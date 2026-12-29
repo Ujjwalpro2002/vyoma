@@ -29,7 +29,7 @@ export default function PaymentButton({
         <ArrowUpRight size={15} strokeWidth={1.5} />
       </button>
       {showConfigNote && showNote && (
-        <span className="mono-sm" style={{ color: '#e08a72' }}>
+        <span className="mono-sm payment-note">
           {t.common.noPaymentLink}
         </span>
       )}

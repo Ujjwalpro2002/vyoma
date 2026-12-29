@@ -15,6 +15,7 @@ const initialForm = {
   dob: '',
   time: '12:00',
   email: '',
+  phone: '',
   place: DEFAULT_CITY.id,
   gender: '',
 }
@@ -47,6 +48,10 @@ export default function Kundli() {
       setError(t.kundli.errors.email)
       return
     }
+    if (form.phone.trim() && !/^[+\d][\d\s\-()]{6,16}$/.test(form.phone.trim())) {
+      setError(t.kundli.errors.phone)
+      return
+    }
     const birthDate = new Date(`${form.dob}T12:00:00`)
     if (Number.isNaN(birthDate.getTime()) || form.dob > new Date().toISOString().slice(0, 10)) {
       setError(t.kundli.errors.date)
@@ -61,6 +66,7 @@ export default function Kundli() {
       time_of_birth: time,
       place_of_birth: tr(city.en, city.hi),
       email: form.email.trim(),
+      phone_number: form.phone.trim() || 'Not provided',
       gender: form.gender || 'Not specified',
       language: lang,
       source: 'Vyoma Free Kundli Preview',
@@ -114,14 +120,14 @@ export default function Kundli() {
 
   return (
     <>
-      <section className="page-hero dark">
+      <section className="page-hero">
         <div className="container">
           <div className="mono" style={{ color: 'var(--oxide)' }}>{t.kundli.eyebrow}</div>
           <h1 className="display">{t.kundli.title}</h1>
           <p className="lead">{t.kundli.subtitle}</p>
           <div className="page-hero-meta">
-            <span className="badge badge-dark">{t.common.free} · 3 {tr('details', 'विवरण')}</span>
-            <span className="mono-sm" style={{ color: 'rgba(241,237,228,0.5)' }}>
+            <span className="badge">{t.common.free} · 3 {tr('details', 'विवरण')}</span>
+            <span className="mono-sm" style={{ color: 'var(--fg-slate)' }}>
               Lahiri Ayanamsa · JPL DE421
             </span>
           </div>
@@ -222,7 +228,7 @@ export default function Kundli() {
                           <span className="field-hint" style={{ marginTop: -4 }}>{t.kundli.timeNote}</span>
                         </div>
 
-                        <div className="field full">
+                        <div className="field">
                           <label htmlFor="k-email">{t.kundli.email}</label>
                           <input
                             id="k-email"
@@ -232,6 +238,21 @@ export default function Kundli() {
                             value={form.email}
                             onChange={(e) => update('email', e.target.value)}
                             required
+                          />
+                        </div>
+
+                        <div className="field">
+                          <label htmlFor="k-phone">
+                            {t.kundli.phone} <span className="opt">{t.common.optional}</span>
+                          </label>
+                          <input
+                            id="k-phone"
+                            type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
+                            placeholder={t.kundli.phonePlaceholder}
+                            value={form.phone}
+                            onChange={(e) => update('phone', e.target.value)}
                           />
                         </div>
 
@@ -389,7 +410,7 @@ export default function Kundli() {
                       <span className="mono" style={{ color: 'var(--oxide)' }}>{t.kundli.unlockEyebrow}</span>
                       <h3 className="display">{t.kundli.unlockTitle}</h3>
                       <p className="lead" style={{ maxWidth: 520 }}>{t.kundli.unlockBody}</p>
-                      <div className="mono-sm mt-24" style={{ color: 'rgba(241,237,228,0.55)' }}>
+                      <div className="mono-sm mt-24" style={{ color: 'var(--inverse-muted)' }}>
                         {t.kundli.localNote}
                       </div>
                     </div>
@@ -399,7 +420,7 @@ export default function Kundli() {
                       <PaymentButton linkKey="fullReport" className="btn btn-oxide btn-lg btn-full">
                         {t.kundli.unlockBtn}
                       </PaymentButton>
-                      <span className="mono-sm" style={{ color: 'rgba(241,237,228,0.45)' }}>
+                      <span className="mono-sm" style={{ color: 'var(--inverse-muted)' }}>
                         {t.kundli.unlockNote}
                       </span>
                     </div>

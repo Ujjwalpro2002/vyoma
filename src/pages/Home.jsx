@@ -22,93 +22,90 @@ export default function Home() {
     return () => { alive = false }
   }, [])
 
-  const titleLines = lang === 'hi'
-    ? [t.hero.line1, t.hero.lineItalic]
-    : [t.hero.line1, t.hero.lineItalic]
-
   return (
     <>
-      {/* ---------------- Hero ---------------- */}
+      {/* ---------------- Hero (light, CTA above the fold) ---------------- */}
       <section className="hero">
         <div className="hero-grid-lines" />
         <OrbitDiagram />
         <div className="container hero-inner">
-          <div>
+          <div className="hero-copy">
             <motion.div
               className="mono hero-eyebrow"
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.6 }}
             >
               {t.hero.eyebrow}
             </motion.div>
 
             <h1 className="display hero-title">
-              {titleLines.map((line, i) => (
-                <span className="line" key={i}>
-                  <motion.span
-                    initial={{ y: '110%', opacity: 0 }}
-                    animate={{ y: '0%', opacity: 1 }}
-                    transition={{ duration: 1, delay: 0.12 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
-                    className={i === 1 ? 'em-oxide' : ''}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
+              <span className="line">
+                <motion.span
+                  initial={{ y: '105%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {t.hero.line1}
+                </motion.span>
+              </span>
+              <span className="line">
+                <motion.span
+                  initial={{ y: '105%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className="em-oxide"
+                >
+                  {t.hero.lineItalic}
+                </motion.span>
+              </span>
             </h1>
 
             <motion.p
-              className="lead hero-body"
-              initial={{ opacity: 0, y: 18 }}
+              className="hero-brief"
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.48 }}
+              transition={{ duration: 0.7, delay: 0.34 }}
             >
               {t.hero.body}
             </motion.p>
 
             <motion.div
               className="hero-actions"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.62 }}
+              transition={{ duration: 0.7, delay: 0.44 }}
             >
-              <Link to="/kundli" className="btn btn-light btn-lg">
+              <Link to="/kundli" className="btn btn-oxide btn-lg">
                 <span>{t.hero.ctaPrimary}</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} />
+                <ArrowUpRight size={16} strokeWidth={2} />
               </Link>
-              <Link to="/panchang" className="btn btn-light-outline btn-lg">
+              <Link to="/panchang" className="btn btn-outline btn-lg">
                 <span>{t.hero.ctaSecondary}</span>
               </Link>
             </motion.div>
 
             <motion.div
-              className="hero-almanac"
+              className="hero-trust"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.85 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <span className="mono" style={{ color: 'var(--oxide)' }}>
-                {t.hero.livePrefix}
-              </span>
-              <span className="almanac-sep" />
-              <div className="almanac-item">
-                <span className="mono-sm" style={{ color: 'rgba(241,237,228,0.5)' }}>{t.panchang.tithi}</span>
+              <span className="mono-sm">{t.hero.trustLine}</span>
+              <span className="hero-almanac-inline">
+                <span className="mono-sm text-oxide">{t.hero.livePrefix}</span>
                 <strong>{almanac ? localizeTithi(almanac.tithi, lang) : '—'}</strong>
-              </div>
-              <span className="almanac-sep" />
-              <div className="almanac-item">
-                <span className="mono-sm" style={{ color: 'rgba(241,237,228,0.5)' }}>{t.panchang.nakshatra}</span>
+                <span className="strip-dot" />
                 <strong>{almanac ? localizeNakshatra(almanac.nakshatra, lang) : '—'}</strong>
-              </div>
+              </span>
             </motion.div>
           </div>
 
           <motion.div
             className="hero-visual"
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.95, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="hero-frame-wrap">
               <div className="hero-frame">
@@ -116,7 +113,6 @@ export default function Home() {
                   src={IMAGES.heroPortrait}
                   caption={t.hero.frameCaption}
                   hint={t.hero.frameHint}
-                  dark
                 />
               </div>
               <div className="img-frame-caption mono-sm">
@@ -129,7 +125,7 @@ export default function Home() {
 
         <div className="hero-scroll mono-sm">
           <span>{t.hero.scroll}</span>
-          <ArrowDown size={13} strokeWidth={1.4} />
+          <ArrowDown size={13} strokeWidth={1.8} />
         </div>
       </section>
 
@@ -165,36 +161,32 @@ export default function Home() {
               ))}
             </div>
             <Link to="/about" className="link-arrow mt-32">
-              {t.home.introLink} <ArrowUpRight size={13} />
+              {t.home.introLink} <ArrowUpRight size={14} />
             </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* ---------------- Free Kundli feature ---------------- */}
+      {/* ---------------- Feature rows ---------------- */}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="feature-row">
-            <Reveal>
-              <div className="feature-index">02 / FREE PREVIEW</div>
-            </Reveal>
+            <Reveal><div className="feature-index">02 / FREE PREVIEW</div></Reveal>
             <Reveal delay={0.08}>
               <h2 className="display feature-title">{t.home.kundliTitle}</h2>
               <p className="lead" style={{ maxWidth: 620 }}>{t.home.kundliBody}</p>
             </Reveal>
             <Reveal delay={0.16} className="feature-side">
               <span className="badge badge-free">{t.common.free}</span>
-              <Link to="/kundli" className="btn">
+              <Link to="/kundli" className="btn btn-oxide">
                 <span>{t.home.kundliCta}</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} />
+                <ArrowUpRight size={15} strokeWidth={2} />
               </Link>
             </Reveal>
           </div>
 
           <div className="feature-row">
-            <Reveal>
-              <div className="feature-index">03 / ALMANAC</div>
-            </Reveal>
+            <Reveal><div className="feature-index">03 / ALMANAC</div></Reveal>
             <Reveal delay={0.08}>
               <h2 className="display feature-title">{t.home.panchangTitle}</h2>
               <p className="lead" style={{ maxWidth: 620 }}>{t.home.panchangBody}</p>
@@ -203,35 +195,33 @@ export default function Home() {
               <span className="badge badge-free">{t.common.free}</span>
               <Link to="/panchang" className="btn btn-outline">
                 <span>{t.home.panchangCta}</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} />
+                <ArrowUpRight size={15} strokeWidth={2} />
               </Link>
             </Reveal>
           </div>
 
           <div className="feature-row">
-            <Reveal>
-              <div className="feature-index">04 / REPORTS</div>
-            </Reveal>
+            <Reveal><div className="feature-index">04 / REPORTS</div></Reveal>
             <Reveal delay={0.08}>
               <h2 className="display feature-title">{t.home.serviceTitle}</h2>
               <p className="lead" style={{ maxWidth: 620 }}>{t.home.serviceBody}</p>
             </Reveal>
             <Reveal delay={0.16} className="feature-side">
               <span className="badge">₹299</span>
-              <Link to="/services" className="btn btn-oxide">
+              <Link to="/services" className="btn">
                 <span>{t.home.serviceCta}</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} />
+                <ArrowUpRight size={15} strokeWidth={2} />
               </Link>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ---------------- Dark closing statement ---------------- */}
+      {/* ---------------- Closing CTA band ---------------- */}
       <section className="section section-dark">
         <div className="container split">
           <Reveal>
-            <div className="mono" style={{ color: 'var(--oxide)' }}>VYOMA · {BRAND_SUB(lang)}</div>
+            <div className="mono" style={{ color: '#e58a70' }}>VYOMA · {lang === 'hi' ? 'वैदिक ज्योतिष' : 'VEDIC ASTROLOGY'}</div>
             <h2 className="display section-title mt-24">
               {lang === 'hi' ? 'आकाश को समझें, अनुमान नहीं।' : <>Begin with the sky.<br /><em>Decide with clarity.</em></>}
             </h2>
@@ -239,7 +229,7 @@ export default function Home() {
           <Reveal delay={0.12} style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'flex-end' }}>
             <Link to="/kundli" className="btn btn-light btn-lg">
               <span>{t.hero.ctaPrimary}</span>
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={16} strokeWidth={2} />
             </Link>
             <Link to="/panchang" className="btn btn-light-outline btn-lg">
               <span>{t.hero.ctaSecondary}</span>
@@ -249,8 +239,4 @@ export default function Home() {
       </section>
     </>
   )
-}
-
-function BRAND_SUB(lang) {
-  return lang === 'hi' ? 'वैदिक ज्योतिष' : 'VEDIC ASTROLOGY'
 }

@@ -42,7 +42,7 @@ export default function Footer() {
 
           <div className="footer-col">
             <h4 className="mono">Data &amp; Inquiry</h4>
-            <p style={{ fontSize: 13, color: 'rgba(241,237,228,0.65)', lineHeight: 1.8 }}>
+            <p style={{ fontSize: 13, color: 'var(--inverse-muted)', lineHeight: 1.8 }}>
               {t.footer.dataCredit} · {t.footer.inquiryCredit}
             </p>
             <a

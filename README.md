@@ -15,6 +15,15 @@ Build for static hosting (Netlify, Vercel, Cloudflare Pages, GitHub Pages):
 npm run build
 ```
 
+### Deploying to Cloudflare Pages
+
+**Option A — Upload the built bundle (fastest):** unzip `vyoma-dist.zip` and upload that folder (`index.html`, `_redirects`, `assets/`, `images/`) as the direct upload. Do **not** upload the raw source `index.html` — it references `/src/main.jsx`, which browsers cannot run and results in a blank white page.
+
+**Option B — Connect a Git repository:**
+- Build command: `npm run build`
+- Build output directory: `dist`
+- `public/_redirects` is copied into `dist/` automatically so routes like `/kundli` and `/panchang` work on refresh.
+
 ## What is live
 
 | Feature | Access | Data source |
@@ -26,7 +35,7 @@ npm run build
 | Moon sign locator | **100% free** | `POST /charts` |
 | Reports & services with payment buttons | ₹299 & by request | Payment link from config |
 
-English / हिंदी toggle is available in the header on every page (remembered in `localStorage`).
+The site opens in **Hindi by default** with an **EN / हिं** switch and a **light/dark theme toggle** in the header (both remembered in `localStorage`). The header contains a **rectangular logo placeholder** — set `IMAGES.logo` in `src/config.js` to drop in your own logo.
 
 ## Before you launch — two edits in `src/config.js`
 

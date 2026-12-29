@@ -20,13 +20,13 @@ export default function Services() {
 
   return (
     <>
-      <section className="page-hero dark">
+      <section className="page-hero">
         <div className="container">
           <div className="mono" style={{ color: 'var(--oxide)' }}>{t.services.eyebrow}</div>
           <h1 className="display">{t.services.title}</h1>
           <p className="lead">{t.services.subtitle}</p>
           <div className="page-hero-meta">
-            <span className="badge badge-dark">{tr('Complete written report', 'संपूर्ण लिखित रिपोर्ट')} · ₹{PRICE.fullReport}</span>
+            <span className="badge">{tr('Complete written report', 'संपूर्ण लिखित रिपोर्ट')} · ₹{PRICE.fullReport}</span>
           </div>
         </div>
       </section>

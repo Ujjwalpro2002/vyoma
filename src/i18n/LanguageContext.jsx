@@ -8,9 +8,9 @@ export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
-      return saved === 'hi' ? 'hi' : 'en'
+      return saved === 'en' ? 'en' : 'hi'
     } catch {
-      return 'en'
+      return 'hi'
     }
   })
 
