@@ -15,14 +15,21 @@ Build for static hosting (Netlify, Vercel, Cloudflare Pages, GitHub Pages):
 npm run build
 ```
 
-### Deploying to Cloudflare Pages
+### Deploying to Cloudflare (Workers / Wrangler — recommended here)
 
-**Option A — Upload the built bundle (fastest):** unzip `vyoma-dist.zip` and upload that folder (`index.html`, `_redirects`, `assets/`, `images/`) as the direct upload. Do **not** upload the raw source `index.html` — it references `/src/main.jsx`, which browsers cannot run and results in a blank white page.
+`wrangler.jsonc` is included and uses `assets.not_found_handling: "single-page-application"`, so routes like `/kundli` and `/panchang` work on refresh without a `_redirects` file.
 
-**Option B — Connect a Git repository:**
 - Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
 - Build output directory: `dist`
-- `public/_redirects` is copied into `dist/` automatically so routes like `/kundli` and `/panchang` work on refresh.
+
+**Important:** do **not** add `public/_redirects`. Wrangler's SPA mode rejects `/* /index.html 200` with `Invalid _redirects configuration: Infinite loop detected`. If Cloudflare previously auto-generated a `wrangler.jsonc` in your repository during setup, you can keep it or replace it with the one in this repo — just make sure no `_redirects` file ships in `dist/`.
+
+### Deploying to Cloudflare Pages (alternative)
+
+**Direct upload:** unzip `vyoma-dist.zip` and upload that folder (`index.html`, `assets/`, `images/`). Do **not** upload the raw source `index.html` — it references `/src/main.jsx`, which browsers cannot run and results in a blank white page.
+
+**Git integration:** Build command `npm run build`, Build output directory `dist`. If direct links such as `/kundli` 404 on refresh in Pages, add a `_redirects` file containing `/* /index.html 200` to the Pages deployment only (never in the Wrangler/Workers project).
 
 ## What is live
 
